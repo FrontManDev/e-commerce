@@ -1,0 +1,207 @@
+/* NavBar.module.css */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 4rem;
+  background: white;
+  color: #333;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(255, 38, 0, 0.15);
+  border-bottom: 1px solid rgba(255, 38, 0, 0.1);
+
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 0;
+  cursor: pointer;
+  color: #333;
+
+}
+
+.letter {
+  color: #ff2600;
+  font-size: 2rem;
+}
+
+.navactions {
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.menuItem {
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: color 0.3s ease;
+  color: #555;
+}
+
+.menuItem:hover {
+  color: #ff2600;
+}
+
+.menuItem::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ff2600;
+  transition: width 0.3s ease;
+}
+
+.menuItem:hover::after {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.loginBtn {
+  background: transparent;
+  border: 2px solid #ff2600;
+  color: #ff2600;
+  padding: 0.5rem 1.5rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.loginBtn:hover {
+  background: #ff2600;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 38, 0, 0.3);
+}
+
+.cartIcon {
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #555;
+}
+
+.cartIcon:hover {
+  color: #ff2600;
+  transform: scale(1.1);
+}
+
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #ff2600;
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+.hamburger:hover {
+  transform: rotate(90deg);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .letter {
+    font-size: 1.7rem;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .navactions {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100vh;
+    background: white;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 5rem 2rem;
+    transition: right 0.3s ease;
+    box-shadow: -5px 0 20px rgba(255, 38, 0, 0.2);
+    z-index: 999;
+  }
+
+  .navactions.active {
+    right: 0;
+  }
+
+  .menu {
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    margin-bottom: 2rem;
+  }
+
+  .menuItem {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 0.5rem 0;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .loginBtn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .cartIcon {
+    font-size: 1.8rem;
+    text-align: center;
+    width: 100%;
+  }
+}
+
+/* Tablet Responsive */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .menu {
+    gap: 1.5rem;
+  }
+
+  .menuItem {
+    font-size: 0.9rem;
+  }
+
+  .loginBtn {
+    padding: 0.4rem 1.2rem;
+  }
+}
